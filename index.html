@@ -52,7 +52,7 @@ header.top a.l:hover{color:var(--paper);border-color:var(--peach)}
 .play:after{content:"";margin-left:6px;border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent var(--ink)}
 .shot:hover .play{transform:scale(1.08)}
 .ep{margin-left:-56px;padding:40px 40px 42px 76px;clip-path:var(--tear);transform:rotate(.8deg)}
-.ep .ept{margin:18px 0 18px;font-size:clamp(34px,5.4vw,66px);letter-spacing:-.06em;line-height:.95}
+.ep .ept{margin:18px 0 18px;font-size:clamp(28px,3.9vw,46px);letter-spacing:-.06em;line-height:.95}
 .ep .names{margin:6px 0 26px;font-weight:500;font-size:19px;line-height:1.4}
 .ep .names b{display:block;font-weight:500}
 .ep .cta{margin-top:0}
@@ -105,13 +105,13 @@ footer a:hover{color:var(--peach)}
   <div class="latest" id="latest">
     <a class="shot" href="https://youtu.be/YCWzIAeXyyo" target="_blank" rel="noopener" aria-label="Yangi sonni tomoşa qiling">
       <span class="tape"></span>
-      <span class="pic"><img id="lt-img" src="https://i.ytimg.com/vi/YCWzIAeXyyo/maxresdefault.jpg" width="1280" height="720" alt="Döst tanlaş, yangi son"><span class="play"></span></span>
+      <span class="pic"><img id="lt-img" src="https://i.ytimg.com/vi/YCWzIAeXyyo/maxresdefault.jpg" width="1280" height="720" alt="Alohida mavzu, yangi son"><span class="play"></span></span>
     </a>
     <div class="paper ep tear">
       <span class="label">Yangi son</span>
-      <h2 class="ept" id="lt-title">Döst tanlaş</h2>
-      <div class="cap">Mehmonlarimiz</div>
-      <p class="names" id="lt-names"><b>Jahongir Nasriddinov</b><b>Ikrom Sharif</b></p>
+      <h2 class="ept" id="lt-title">Döstlik talab qilmang, avval haqiqiy döst böling!</h2>
+      <div class="cap" id="lt-gcap">Mehmonlarimiz</div>
+      <p class="names" id="lt-names"><b>Ikrom Sharif</b><b>Jahongir Nasriddinov</b></p>
       <div class="cap">Suhbatdoşimiz</div>
       <p class="names" id="lt-host"><b>Temurbek Adhamov</b></p>
       <div class="cta" style="margin-top:0"><a class="btn" id="lt-btn" href="https://youtu.be/YCWzIAeXyyo" target="_blank" rel="noopener">Tomoşa qiling</a></div>
@@ -181,7 +181,8 @@ fetch("latest.json?"+Date.now()).then(r=>r.json()).then(L=>{
   im.src="https://i.ytimg.com/vi/"+L.id+"/maxresdefault.jpg";im.onerror=()=>{im.onerror=null;im.src="https://i.ytimg.com/vi/"+L.id+"/hqdefault.jpg"};
   im.alt=L.title+", yangi son";
   document.getElementById("lt-title").textContent=L.title;
-  const n=document.getElementById("lt-names");n.innerHTML="";L.guests.forEach(g=>{const b=document.createElement("b");b.textContent=g;n.appendChild(b)});
+  const gs=L.guests||[];document.getElementById("lt-gcap").style.display=gs.length?"":"none";document.getElementById("lt-names").style.display=gs.length?"":"none";
+  const n=document.getElementById("lt-names");n.innerHTML="";gs.forEach(g=>{const b=document.createElement("b");b.textContent=g;n.appendChild(b)});
   document.getElementById("lt-host").firstChild.textContent=L.host;
   document.getElementById("lt-btn").href=u;document.querySelector(".shot").href=u;
 }).catch(()=>{});
