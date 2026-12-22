@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qöllanmalar — Alohida mavzu</title>
+<meta name="description" content="Alohida mavzu epizodlaridan çiqarilgan amaliy PDF qöllanmalar.">
+<meta property="og:title" content="Qöllanmalar — Alohida mavzu">
+<meta property="og:description" content="Epizodlardagi fikrlar, amaliy PDF qöllanmalarda.">
+<meta name="theme-color" content="#1a110b">
+<style>
+:root{--bg:#1a110b;--bg2:#24170f;--paper:#f1ece0;--ink:#1e1612;--brown:#7a4a2a;--peach:#fdb372;--mute:#b9a796;--line:#3a2a1e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.mark{font-weight:700;letter-spacing:-.04em;font-size:22px;text-transform:uppercase;border:2px solid var(--paper);padding:2px 10px 4px;line-height:1;display:inline-block}.mark small{display:block;font-size:9px;letter-spacing:.5em;text-align:right;margin-top:2px}
+header.top a.l{font-size:15px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:2px}
+header.top a.l:hover{color:var(--paper);border-color:var(--peach)}
+
+.paper{background:var(--paper);color:var(--ink);position:relative}
+.label{display:inline-block;background:var(--peach);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px}
+.cap{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.tape{position:absolute;width:92px;height:26px;background:rgba(214,196,160,.78);top:-12px;left:22px;transform:rotate(-4deg)}
+.tape.r{left:auto;right:22px;transform:rotate(3deg)}
+
+.hero{padding:36px 0 0;background:radial-gradient(900px 420px at 50% 62%,rgba(120,72,40,.35),transparent 70%)}
+.slip{padding:44px 48px 46px;max-width:860px;clip-path:var(--tear)}
+.slip h1{font-size:clamp(38px,8.6vw,96px);line-height:.95;margin:20px 0 18px;font-weight:700;letter-spacing:-.06em;text-transform:uppercase}
+.slip p{margin:0;font-size:clamp(18px,2.3vw,23px);max-width:560px;color:#3b2d24}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;background:var(--peach);color:var(--ink);font-weight:700;padding:13px 22px;border-radius:2px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#ffc590}
+.btn.alt{background:transparent;border:2px solid var(--ink);color:var(--ink);padding:11px 20px}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:10px 16px;font-size:15px}
+.btn.sm.alt{padding:8px 14px}
+
+.latest{margin:56px 0 0}.ep{padding:36px 40px 40px;max-width:860px;margin-left:auto;clip-path:var(--tear)}.ep .ept{margin:16px 0 14px;font-size:clamp(34px,7vw,72px);letter-spacing:-.06em;line-height:.95}.ep .names{margin:6px 0 24px;font-weight:500}
+
+h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.05em;line-height:1;margin:88px 0 24px;font-weight:700;text-transform:uppercase}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+.tools input{flex:1 1 240px;min-width:0;background:var(--bg2);border:1px solid var(--line);color:var(--paper);padding:13px 16px;font:inherit;border-radius:2px}
+.tools input::placeholder{color:#8a7766}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;border-radius:2px}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px 22px;padding-top:10px}
+.g{display:flex;flex-direction:column;gap:16px;padding:34px 26px 24px;min-height:230px;height:100%;clip-path:var(--tear);transform:rotate(var(--rot))}
+.g h3{margin:0;font-size:25px;line-height:1.08;letter-spacing:-.045em;font-weight:700}
+.g .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.empty{display:none;color:var(--mute);padding:48px 0}
+
+.close{margin:96px 0 0;padding:44px 48px;max-width:760px;clip-path:var(--tear)}
+.close h2{margin:0 0 12px;font-size:clamp(28px,4.5vw,46px)}
+.close p{margin:0 0 24px;color:#3b2d24;max-width:480px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 48px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a:hover{color:var(--peach)}
+@media(max-width:640px){.slip,.close{padding:34px 24px}.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.g{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#" aria-label="Alohida mavzu">Alohida<small>mavzu</small></a>
+    <a class="l" href="https://t.me/foydali_faylbot" target="_blank" rel="noopener">@foydali_faylbot</a>
+  </header>
+</div>
+
+<section class="hero"><div class="wrap">
+  <div class="paper slip tear">
+    <span class="label">Alohida mavzu</span>
+    <h1>Qöllanmalar</h1>
+    <p>Epizodlarda aytilgan fikrlar, amaliy PDF'larda: qisqa bölimlar, çek-listlar, bu haftaga qadamlar.</p>
+    <div class="cta">
+      <a class="btn" href="#qollanmalar">Qöllanmalarni ko'rış</a>
+      <a class="btn alt" href="https://www.youtube.com/@alohidamavzu" target="_blank" rel="noopener">YouTube kanal</a>
+    </div>
+  </div>
+
+  <div class="latest">
+    <div class="paper ep tear">
+      <span class="tape"></span>
+      <span class="label">Yangi son</span>
+      <h2 class="ept">Döst tanlaş</h2>
+      <div class="cap">Suhbatdoşlar</div>
+      <p class="names">Jahongir Nasriddinov · Ikrom Sharif · Temurbek Adhamov</p>
+      <a class="btn" href="https://youtu.be/YCWzIAeXyyo" target="_blank" rel="noopener">YouTube'da tomoşa qilış</a>
+    </div>
+  </div>
+</div></section>
+
+<main class="wrap" id="qollanmalar">
+  <h2>Hamma qöllanmalar</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Qidiriş: farzand, brend, sayohat" aria-label="Qidiriş">
+    <div class="chips" id="chips" role="group" aria-label="Kategoriya"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">Hiç nima topilmadi.</p>
+
+  <div class="paper close tear">
+    <h2>Botdan oling</h2>
+    <p>Qöllanmalar hozircha @foydali_faylbot orqali beriladi. Narxlar va yangilari şu yerda.</p>
+    <a class="btn" href="https://t.me/foydali_faylbot" target="_blank" rel="noopener">Botni ocış</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>Alohida mavzu</span>
+  <span><a href="https://t.me/alohidamavzu" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.youtube.com/@alohidamavzu" target="_blank" rel="noopener">YouTube</a> · Hamkorlik uçun: 99-440-21-00</span>
+</div></footer>
+
+<script type="application/json" id="data">
+{"buy":"https://t.me/foydali_faylbot","guides":[
+{"t":"Ramazonda to’g’ri ovqatlanış","c":"Sog’liq","e":"https://youtu.be/WrRliMrlt6k"},
+{"t":"Farzand tarbiyasi","c":"Oila va tarbiya"},
+{"t":"Osmondagi bolalar: top universitetlarda oqiş","c":"Ta’lim","e":"https://youtu.be/Bt-VHJ7uCtw"},
+{"t":"Oila qurişga tayyorlanış","c":"Oila"},
+{"t":"Talabalik yillarini samarali ötkazış","c":"Ta’lim"},
+{"t":"Sayohatçining oltin qöllanmasi","c":"Sayohat","e":"https://youtu.be/SeoBJwdLzok"},
+{"t":"Startapni qanday qurış kerak","c":"Biznes","e":"https://youtu.be/UhDerZAYM48"},
+{"t":"Maktabga çiqışdan oldin","c":"Ta’lim"},
+{"t":"Sog’lom hayotni boşlaş uçun 10+ amaliy tavsiya","c":"Sog’liq","e":"https://youtu.be/JTboXnqe0xA"},
+{"t":"Şaxsiy brend qurış","c":"Karyera","e":"https://youtu.be/hPelUBZNjeY"},
+{"t":"Sun’iy intellekt va NotebookLM'dan foydalanış","c":"Texnologiya","e":"https://youtu.be/2ymYJijJO10"},
+{"t":"Bolalarda tanqidiy fikrlaşni oşirış","c":"Oila va tarbiya","e":"https://youtu.be/0onf0pdCJ10"},
+{"t":"Haqiqiy erkaklar qanday tarbiyalanadi?","c":"Oila va tarbiya","e":"https://youtu.be/zfVF6tnIKQE"},
+{"t":"Uy olış bo’yiça qöllanma","c":"Moliya","e":"https://youtu.be/3v8_xv-86aI"}
+]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),G=D.guides;
+const grid=document.getElementById("grid"),q=document.getElementById("q"),chips=document.getElementById("chips"),empty=document.getElementById("empty");
+const norm=s=>s.toLowerCase().replace(/[’'ʼ`‘]/g,"").replace(/ö/g,"o").replace(/ğ/g,"g").replace(/ş/g,"sh").replace(/ç/g,"ch");
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function tear(seed){
+  const r=rnd(seed),top=[],bot=[],N=22;
+  for(let i=0;i<=N;i++)top.push(`${(i/N*100).toFixed(2)}% ${(r()*5).toFixed(1)}px`);
+  for(let i=N;i>=0;i--)bot.push(`${(i/N*100).toFixed(2)}% calc(100% - ${(r()*5).toFixed(1)}px)`);
+  return `polygon(${top.concat(bot).join(",")})`;
+}
+document.querySelectorAll(".tear").forEach((el,i)=>el.style.setProperty("--tear",tear(i+3)));
+const cats=[...new Set(G.map(g=>g.c))];let cat="all";
+["all",...cats].forEach(c=>{const b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("aria-pressed",c==="all");b.textContent=c==="all"?"Hammasi":c;b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.setAttribute("aria-pressed",x===b));render()};chips.appendChild(b)});
+function render(){
+  const t=norm(q.value.trim());grid.innerHTML="";let n=0;
+  G.forEach((g,i)=>{
+    if(cat!=="all"&&g.c!==cat)return;
+    if(t&&!norm(g.t+" "+g.c).includes(t))return;
+    const a=document.createElement("article");a.className="paper g";
+    a.style.setProperty("--tear",tear(i+40));a.style.setProperty("--rot",((i%5)-2)*.35+"deg");
+    a.innerHTML='<div class="cap"></div><h3></h3><div class="row"></div>';
+    a.querySelector(".cap").textContent=g.c;
+    a.querySelector("h3").textContent=g.t;
+    const r=a.querySelector(".row");
+    const b=document.createElement("a");b.className="btn sm";b.href=g.buy||D.buy;b.target="_blank";b.rel="noopener";b.textContent="Botda olış";r.appendChild(b);
+    if(g.e){const v=document.createElement("a");v.className="btn sm alt";v.href=g.e;v.target="_blank";v.rel="noopener";v.textContent="Epizod";r.appendChild(v)}
+    grid.appendChild(a);n++;
+  });
+  empty.style.display=n?"none":"block";
+}
+q.addEventListener("input",render);render();
+</script>
+</body>
+</html>
