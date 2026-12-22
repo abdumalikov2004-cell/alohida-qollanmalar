@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Refresh latest.json with the newest full episode of the channel.
 
-Reads the public YouTube feed, takes the newest video that is at least
-MIN_SECONDS long (this skips shorts, reels and trailers), and writes
-latest.json. On any failure the existing file is left untouched.
+Reads the public YouTube feed and takes the newest video whose title ends
+with speaker names (full episodes do; shorts and reels do not) and that is
+not known to be shorter than MIN_SECONDS. Writes latest.json. On any failure
+the existing file is left untouched.
 """
 import html
 import json
@@ -38,18 +39,30 @@ def split_title(full):
     return full.strip(), []
 
 
+def length_of(vid):
+    """Video length in seconds, or None when YouTube does not give it (it
+    sometimes blocks datacenter addresses)."""
+    try:
+        page = get(f"https://www.youtube.com/watch?v={vid}")
+    except Exception as e:
+        print("length lookup failed for", vid, e)
+        return None
+    m = re.search(r'"lengthSeconds":"(\d+)"', page)
+    return int(m.group(1)) if m else None
+
+
 def main():
     feed = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}")
     entries = re.findall(r"<entry>.*?<yt:videoId>(.*?)</yt:videoId>.*?<title>(.*?)</title>", feed, re.S)
     for vid, title in entries:
-        page = get(f"https://www.youtube.com/watch?v={vid}")
-        m = re.search(r'"lengthSeconds":"(\d+)"', page)
-        if not m:
-            print("no length for", vid, "page bytes:", len(page), re.findall(r'"playabilityStatus":\{"status":"(\w+)"(?:,"reason":"([^"]*)")?', page)[:1])
-            continue
-        if int(m.group(1)) < MIN_SECONDS:
-            continue
         t, guests = split_title(html.unescape(title))
+        # Full episodes always end their title with the speakers' names;
+        # shorts and reels on this channel do not.
+        if not guests:
+            continue
+        secs = length_of(vid)
+        if secs is not None and secs < MIN_SECONDS:
+            continue  # known to be short: trailer, clip or short
         new = {"id": vid, "title": t, "guests": guests, "host": HOST}
         try:
             old = json.load(open(OUT))
