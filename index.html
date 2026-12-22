@@ -54,7 +54,7 @@ h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.05em;line-height:1;margin:88p
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px 22px;padding-top:10px}
 .g{display:flex;flex-direction:column;gap:16px;padding:34px 26px 24px;min-height:230px;height:100%;clip-path:var(--tear);transform:rotate(var(--rot))}
 .g h3{margin:0;font-size:25px;line-height:1.08;letter-spacing:-.045em;font-weight:700}
-.g .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.g .pr{font-weight:700;font-size:20px;letter-spacing:-.03em;color:var(--brown)}.g .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
 .empty{display:none;color:var(--mute);padding:48px 0}
 
 .close{margin:96px 0 0;padding:44px 48px;max-width:760px;clip-path:var(--tear)}
@@ -120,22 +120,7 @@ footer a:hover{color:var(--peach)}
 </div></footer>
 
 <script type="application/json" id="data">
-{"buy":"https://t.me/foydali_faylbot","guides":[
-{"t":"Ramazonda to’g’ri ovqatlanış","c":"Sog’liq","e":"https://youtu.be/WrRliMrlt6k"},
-{"t":"Farzand tarbiyasi","c":"Oila va tarbiya"},
-{"t":"Osmondagi bolalar: top universitetlarda oqiş","c":"Ta’lim","e":"https://youtu.be/Bt-VHJ7uCtw"},
-{"t":"Oila qurişga tayyorlanış","c":"Oila"},
-{"t":"Talabalik yillarini samarali ötkazış","c":"Ta’lim"},
-{"t":"Sayohatçining oltin qöllanmasi","c":"Sayohat","e":"https://youtu.be/SeoBJwdLzok"},
-{"t":"Startapni qanday qurış kerak","c":"Biznes","e":"https://youtu.be/UhDerZAYM48"},
-{"t":"Maktabga çiqışdan oldin","c":"Ta’lim"},
-{"t":"Sog’lom hayotni boşlaş uçun 10+ amaliy tavsiya","c":"Sog’liq","e":"https://youtu.be/JTboXnqe0xA"},
-{"t":"Şaxsiy brend qurış","c":"Karyera","e":"https://youtu.be/hPelUBZNjeY"},
-{"t":"Sun’iy intellekt va NotebookLM'dan foydalanış","c":"Texnologiya","e":"https://youtu.be/2ymYJijJO10"},
-{"t":"Bolalarda tanqidiy fikrlaşni oşirış","c":"Oila va tarbiya","e":"https://youtu.be/0onf0pdCJ10"},
-{"t":"Haqiqiy erkaklar qanday tarbiyalanadi?","c":"Oila va tarbiya","e":"https://youtu.be/zfVF6tnIKQE"},
-{"t":"Uy olış bo’yiça qöllanma","c":"Moliya","e":"https://youtu.be/3v8_xv-86aI"}
-]}
+{"buy":"https://t.me/foydali_faylbot","guides":[{"t":"Ramazonda to’g’ri ovqatlanış","c":"Sog’liq","e":"https://youtu.be/WrRliMrlt6k","p":"13 000"},{"t":"Farzand tarbiyasi","c":"Oila va tarbiya","p":"29 000"},{"t":"Osmondagi bolalar: top universitetlarda oqiş","c":"Ta’lim","e":"https://youtu.be/Bt-VHJ7uCtw","p":"99 000"},{"t":"Oila qurişga tayyorlanış","c":"Oila","p":"29 000"},{"t":"Talabalik yillarini samarali ötkazış","c":"Ta’lim","p":"15 000"},{"t":"Sayohatçining oltin qöllanmasi","c":"Sayohat","e":"https://youtu.be/SeoBJwdLzok","p":"29 000"},{"t":"Startapni qanday qurış kerak","c":"Biznes","e":"https://youtu.be/UhDerZAYM48","p":"13 000"},{"t":"Maktabga çiqışdan oldin","c":"Ta’lim","p":"29 000"},{"t":"Sog’lom hayotni boşlaş uçun 10+ amaliy tavsiya","c":"Sog’liq","e":"https://youtu.be/JTboXnqe0xA","p":"29 000"},{"t":"Şaxsiy brend qurış","c":"Karyera","e":"https://youtu.be/hPelUBZNjeY","p":"13 000"},{"t":"Sun’iy intellekt va NotebookLM'dan foydalanış","c":"Texnologiya","e":"https://youtu.be/2ymYJijJO10","p":"20 000"},{"t":"Bolalarda tanqidiy fikrlaşni oşirış","c":"Oila va tarbiya","e":"https://youtu.be/0onf0pdCJ10","p":"25 000"},{"t":"Haqiqiy erkaklar qanday tarbiyalanadi?","c":"Oila va tarbiya","e":"https://youtu.be/zfVF6tnIKQE","p":"20 000"},{"t":"Uy olış bo’yiça qöllanma","c":"Moliya","e":"https://youtu.be/3v8_xv-86aI","p":"15 000"},{"t":"Qaynona va kelin uçun amaliy qöllanma","c":"Oila va tarbiya","e":"https://youtu.be/Ggi56d5V9Sc","p":"29 000"}]}
 </script>
 <script>
 const D=JSON.parse(document.getElementById("data").textContent),G=D.guides;
@@ -158,9 +143,9 @@ function render(){
     if(t&&!norm(g.t+" "+g.c).includes(t))return;
     const a=document.createElement("article");a.className="paper g";
     a.style.setProperty("--tear",tear(i+40));a.style.setProperty("--rot",((i%5)-2)*.35+"deg");
-    a.innerHTML='<div class="cap"></div><h3></h3><div class="row"></div>';
+    a.innerHTML='<div class="cap"></div><h3></h3><div class="pr"></div><div class="row"></div>';
     a.querySelector(".cap").textContent=g.c;
-    a.querySelector("h3").textContent=g.t;
+    a.querySelector("h3").textContent=g.t;a.querySelector(".pr").textContent=g.p?g.p+" so'm":"";
     const r=a.querySelector(".row");
     const b=document.createElement("a");b.className="btn sm";b.href=g.buy||D.buy;b.target="_blank";b.rel="noopener";b.textContent="Botda olış";r.appendChild(b);
     if(g.e){const v=document.createElement("a");v.className="btn sm alt";v.href=g.e;v.target="_blank";v.rel="noopener";v.textContent="Epizod";r.appendChild(v)}
