@@ -45,6 +45,7 @@ def main():
         page = get(f"https://www.youtube.com/watch?v={vid}")
         m = re.search(r'"lengthSeconds":"(\d+)"', page)
         if not m:
+            print("no length for", vid, "page bytes:", len(page), "consent" if "consent" in page.lower() else "")
             continue
         if int(m.group(1)) < MIN_SECONDS:
             continue
